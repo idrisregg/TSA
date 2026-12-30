@@ -1,0 +1,30 @@
+# Build output
+bin/
+obj/
+
+# Local data
+*.db
+*.db-shm
+*.db-wal
+*.log
+
+# Local secrets and overrides
+.env
+.env.*
+!.env.example
+appsettings.local.json
+appsettings.*.local.json
+appsettings.[Ll]ocal.json
+appsettings.*.[Ll]ocal.json
+secrets.json
+*.secret.json
+.secrets/
+appsettings.json
+appsettings.*.json
+
+
+# Certificates and private keys
+*.pfx
+*.p12
+*.pem
+*.key
