@@ -1,2 +1,20 @@
-personal job post scraper,
-Scrapes from exposed Ouedkniss api, filters the response depending on set entities then Telegram Worker sends it to me Personally.
+# Personal Job Automation Worker
+
+lightweight ,  polls  from exposed Ouedkniss api for the newest job postings, filters and deduplicates them against a local **SQLite** database, and dispatches new listings to **Telegram** 24/7.
+
+---
+
+```text
+Periodic Timer tick
+   │
+   ▼
+Query → Fetch latest listings over GraphQL
+   │
+   ▼
+Map & filter → JobListing & drop noise
+   │
+   ▼
+Compare → Skip listings already stored in the DB
+   │
+   ▼
+  → SendJob + save to SQLite
